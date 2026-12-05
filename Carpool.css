@@ -432,6 +432,35 @@ h1 {
   box-shadow: 0 8px 26px rgb(15 44 68 / 22%), inset 0 1px 0 rgb(255 255 255 / 62%);
   -webkit-backdrop-filter: blur(24px) saturate(190%);
   backdrop-filter: blur(24px) saturate(190%);
+  touch-action: none;
+}
+
+.bottom-nav::before {
+  position: absolute;
+  top: 50%;
+  left: var(--nav-indicator-x, 0px);
+  z-index: 0;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgb(255 255 255 / 38%);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgb(255 255 255 / 35%), rgb(255 255 255 / 12%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 58%), 0 3px 12px rgb(9 28 45 / 22%);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  backdrop-filter: blur(18px) saturate(190%);
+  content: "";
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: left 220ms cubic-bezier(0.2, 0.8, 0.2, 1), width 220ms ease;
+}
+
+.bottom-nav.is-sliding::before {
+  width: 54px;
+  transition: left 90ms cubic-bezier(0.2, 0.8, 0.2, 1), width 150ms ease;
+}
+
+.bottom-nav.is-sliding .nav-button:active {
+  transform: none;
 }
 
 .top-bar {
@@ -472,9 +501,9 @@ h1 {
 }
 
 .bottom-nav .nav-button.active {
-  border-color: rgb(255 255 255 / 38%);
-  background: linear-gradient(145deg, rgb(255 255 255 / 35%), rgb(255 255 255 / 12%));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 58%), 0 3px 12px rgb(9 28 45 / 22%);
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
 }
 
 .bottom-nav .nav-button:not(.active):active {
